@@ -1,0 +1,12 @@
+{
+  "Parameters": [
+    {
+      "ParameterKey": "Environment",
+      "ParameterValue": "Prod"
+    },
+    {
+      "ParameterKey": "BucketName",
+      "ParameterValue": "meu-bucket-prod-cloudformation"
+    }
+  ]
+}

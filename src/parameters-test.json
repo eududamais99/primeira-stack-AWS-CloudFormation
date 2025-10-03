@@ -1,0 +1,20 @@
+{
+  "Parameters": [
+    {
+      "ParameterKey": "Environment",
+      "ParameterValue": "Test"
+    },
+    {
+      "ParameterKey": "BucketName",
+      "ParameterValue": "meu-bucket-test-cloudformation"
+    },
+    {
+      "ParameterKey": "InstanceType",
+      "ParameterValue": "t2.micro"
+    },
+    {
+      "ParameterKey": "KeyName",
+      "ParameterValue": "minha-chave-test"
+    }
+  ]
+}

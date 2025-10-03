@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Primeira Stack AWS CloudFormation - Bucket S3 com configurações de segurança'
+
+Parameters:
+  BucketName:
+    Type: String
+    Description: Nome do bucket S3 (deve ser único globalmente)
+    Default: meu-primeiro-bucket-cloudformation-dio
+    MinLength: 3
+    MaxLength: 63
+
+  Environment:
+    Type: String
+    Description: Ambiente de implantação
+    Default: Dev
+    AllowedValues:
+      - Dev
+      - Prod
+      - Test
+
+Resources:
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${BucketName}-${Environment}-${AWS::AccountId}'
+      AccessControl: Private
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      NotificationConfiguration:
+        CloudWatchConfigurations:
+          - Event: s3:ObjectCreated:*
+            CloudWatchConfiguration:
+              LogGroupName: !Ref S3LogGroup
+
+  S3LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/s3/${BucketName}-${Environment}-logs'
+      RetentionInDays: 30
+
+Outputs:
+  BucketName:
+    Description: Nome do bucket S3 criado
+    Value: !Ref MyS3Bucket
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketName'
+
+  BucketArn:
+    Description: ARN do bucket S3
+    Value: !GetAtt MyS3Bucket.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-BucketArn'
+
+  BucketURL:
+    Description: URL do bucket S3
+    Value: !Sub 'https://${MyS3Bucket}.s3.${AWS::Region}.amazonaws.com'
